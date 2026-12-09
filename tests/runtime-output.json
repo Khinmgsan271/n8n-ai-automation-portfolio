@@ -1,0 +1,2568 @@
+[
+  {
+    "slug": "01-multi-agent-operations-hub",
+    "title": "Multi-Agent Operations Hub",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "01-multi-agent-operations-hub",
+          "runId": "run_b3cddb36",
+          "result": {
+            "route": "research",
+            "approval": true
+          },
+          "advanced": {
+            "research": {
+              "agent": "research",
+              "selected": true,
+              "brief": "research suppliers"
+            },
+            "writer": {
+              "agent": "writer",
+              "draft": "research brief: research suppliers"
+            },
+            "qa": {
+              "agent": "qa",
+              "pass": true,
+              "issues": []
+            },
+            "needsHuman": false,
+            "costLog": {
+              "estimatedUsd": 0,
+              "tier": "demo-no-llm",
+              "inputChars": 18
+            },
+            "memory": "postgres-ready"
+          },
+          "branch": "continue",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: request"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: request"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "02-support-rag-citations",
+    "title": "Support RAG Bot with Citations",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "02-support-rag-citations",
+          "runId": "run_3f688763",
+          "result": {
+            "matches": [
+              {
+                "text": "refund within 30 days"
+              }
+            ]
+          },
+          "advanced": {
+            "citations": [
+              {
+                "source": "doc-1",
+                "quote": "refund within 30 days"
+              }
+            ],
+            "confidence": 0.7000000000000001,
+            "fallbackHuman": false,
+            "unanswered": null
+          },
+          "branch": "continue",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: question"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: question"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "03-outbound-voice-agent",
+    "title": "Outbound Voice Agent (Real-Estate Leads)",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "03-outbound-voice-agent",
+          "runId": "run_9cb47410",
+          "result": {
+            "intent": "booking",
+            "callback": "123"
+          },
+          "advanced": {
+            "consent": false,
+            "dnc": false,
+            "inWindow": false,
+            "callAllowed": false,
+            "callPlaced": false,
+            "reason": "blocked_until_consent_dnc_and_call_window_pass",
+            "handoff": false
+          },
+          "branch": "hold",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: transcript"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: transcript"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "04-lead-gen-enrichment",
+    "title": "Lead Gen + Enrichment Engine",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "04-lead-gen-enrichment",
+          "runId": "run_7b3e544a",
+          "result": {
+            "score": 100
+          },
+          "advanced": {
+            "emailValid": true,
+            "domain": "example.com",
+            "dedupeKey": "example.com|a@example.com",
+            "enrichment": {
+              "source": "synthetic-demo",
+              "compliant": true,
+              "note": "No Apollo or LinkedIn scraping. Connect a licensed enrichment API on the live branch."
+            },
+            "deadLetter": false,
+            "rate": {
+              "batchSize": 25,
+              "waitMsRecommended": 1000,
+              "applied": false,
+              "note": "The live branch waits 1s before the provider call. The demo path does not sleep."
+            }
+          },
+          "branch": "continue",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: budget"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: budget"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "05-recruiting-screener",
+    "title": "Recruiting Screener with Bias Guard",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "05-recruiting-screener",
+          "runId": "run_7eea9fcc",
+          "result": {
+            "matched": [
+              "n8n"
+            ],
+            "humanReview": true
+          },
+          "advanced": {
+            "rubric": {
+              "matched": 1,
+              "required": 2
+            },
+            "piiRedacted": "",
+            "biasFlags": [],
+            "autoReject": false,
+            "interviewLink": null
+          },
+          "branch": "hold",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: required"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: required"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "06-ecommerce-order-routing",
+    "title": "E-commerce Order Routing and Fulfilment",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "06-ecommerce-order-routing",
+          "runId": "run_78c6928",
+          "result": {
+            "supplier": "S2",
+            "approval": true
+          },
+          "advanced": {
+            "backorder": false,
+            "idempotencyKey": "A:2:demo",
+            "signatureRequired": true,
+            "rate": {
+              "batchSize": 20,
+              "waitMsRecommended": 1000,
+              "applied": false,
+              "note": "The live branch waits 1s before the provider call. The demo path does not sleep."
+            }
+          },
+          "branch": "continue",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: sku"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: sku"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "07-inventory-etl-sync",
+    "title": "Inventory and Data ETL Sync",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "07-inventory-etl-sync",
+          "runId": "run_1a7cbb41",
+          "result": {
+            "available": 5,
+            "reorder": true
+          },
+          "advanced": {
+            "quarantine": false,
+            "cursor": null,
+            "upsert": true,
+            "reconciliation": {
+              "sourceCount": 1,
+              "accepted": 1
+            }
+          },
+          "branch": "hold",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: stock"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: stock"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "08-email-triage-approval",
+    "title": "Email Triage with Approval Queue",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "08-email-triage-approval",
+          "runId": "run_e3bdee75",
+          "result": {
+            "category": "finance",
+            "priority": "high"
+          },
+          "advanced": {
+            "draftOnly": true,
+            "autoSend": false,
+            "slaHours": 1,
+            "approval": "required",
+            "blockedNewExternalDomain": true
+          },
+          "branch": "hold",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: subject"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: subject"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "09-invoice-ocr-approval",
+    "title": "Invoice OCR, Validation and Approval",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "09-invoice-ocr-approval",
+          "runId": "run_2514bc38",
+          "result": {
+            "valid": true
+          },
+          "advanced": {
+            "needsApproval": false,
+            "duplicate": false,
+            "poMatch": null,
+            "vendorAllowed": null,
+            "exceptionQueue": false
+          },
+          "branch": "continue",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: subtotal"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: subtotal"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "10-financial-reporting",
+    "title": "Financial Reporting and Month-End Pack",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "10-financial-reporting",
+          "runId": "run_25da9cfc",
+          "result": {
+            "revenue": 300,
+            "expenses": 130,
+            "profit": 170
+          },
+          "advanced": {
+            "commentary": "Revenue 300, expenses 130, profit 170.",
+            "grounded": true,
+            "sendBlockedUntilApproval": true
+          },
+          "branch": "continue",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: revenue"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: revenue"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "11-market-research-agent",
+    "title": "Market Research and Ranking Agent",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "11-market-research-agent",
+          "runId": "run_8b1cceda",
+          "result": {
+            "ranked": [
+              "A",
+              "B"
+            ]
+          },
+          "advanced": {
+            "scores": [
+              {
+                "name": "A",
+                "score": 8.6
+              },
+              {
+                "name": "B",
+                "score": 5.4
+              }
+            ],
+            "citations": [
+              "A",
+              "B"
+            ],
+            "cache": "postgres-ready",
+            "fallbackModel": "groq-or-openrouter-free"
+          },
+          "branch": "continue",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: sources"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: sources"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "12-social-content-pipeline",
+    "title": "Social Content Pipeline (Human-Approved)",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "12-social-content-pipeline",
+          "runId": "run_a5e47ee5",
+          "result": {
+            "drafts": [
+              {
+                "channel": "LinkedIn",
+                "brief": "automation",
+                "approved": false
+              },
+              {
+                "channel": "Instagram",
+                "brief": "automation",
+                "approved": false
+              }
+            ]
+          },
+          "advanced": {
+            "brandBlocked": false,
+            "publish": false,
+            "queue": "postgres",
+            "trends": "synthetic-only"
+          },
+          "branch": "hold",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: topic"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: topic"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "13-video-production-planner",
+    "title": "Video Production Planner",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "13-video-production-planner",
+          "runId": "run_63c18e15",
+          "result": {
+            "shots": [
+              {
+                "scene": 1,
+                "start": 0,
+                "end": 10
+              },
+              {
+                "scene": 2,
+                "start": 10,
+                "end": 20
+              },
+              {
+                "scene": 3,
+                "start": 20,
+                "end": 30
+              }
+            ]
+          },
+          "advanced": {
+            "approvalRequired": true,
+            "storyboard": [
+              "Scene 1",
+              "Scene 2",
+              "Scene 3"
+            ],
+            "inHouse": true
+          },
+          "branch": "hold",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: duration"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: duration"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "14-crm-enrichment-sync",
+    "title": "CRM Auto-Enrichment and Sync",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "14-crm-enrichment-sync",
+          "runId": "run_cd7e2d77",
+          "result": {
+            "weightedPipeline": 1000
+          },
+          "advanced": {
+            "idempotencyKey": "1000@0.5|2000@0.25",
+            "confidence": 0.8,
+            "provider": "hubspot-or-pipedrive-via-live-branch",
+            "writeBlockedUntilApproval": true
+          },
+          "branch": "continue",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: deals"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: deals"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "15-appointment-booking-agent",
+    "title": "Appointment Booking and Follow-up Agent",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "15-appointment-booking-agent",
+          "runId": "run_7a97699e",
+          "result": {
+            "available": false,
+            "alternatives": [
+              "11:00"
+            ]
+          },
+          "advanced": {
+            "optOut": false,
+            "timezone": "UTC",
+            "reminderCadenceHours": [
+              24,
+              2
+            ],
+            "smsSent": false
+          },
+          "branch": "hold",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: requested"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: requested"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "16-document-qa-assistant",
+    "title": "Document Extraction and Q&A Assistant",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "16-document-qa-assistant",
+          "runId": "run_4376b007",
+          "result": {
+            "invoice": "INV-123",
+            "total": 99.5
+          },
+          "advanced": {
+            "page": null,
+            "citation": "INV-123",
+            "grounded": true,
+            "reingestKey": "INV-123"
+          },
+          "branch": "continue",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: text"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: text"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "17-whatsapp-lead-router",
+    "title": "WhatsApp Support and Lead Router",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "17-whatsapp-lead-router",
+          "runId": "run_a0fc5ef9",
+          "result": {
+            "queue": "orders",
+            "send": false
+          },
+          "advanced": {
+            "intent": "support",
+            "businessHours": null,
+            "templateFallback": false,
+            "handoff": false,
+            "state": "postgres"
+          },
+          "branch": "continue",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: message"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: message"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "18-telegram-assistant",
+    "title": "Telegram Personal and Business Assistant",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "18-telegram-assistant",
+          "runId": "run_1cabb01d",
+          "result": {
+            "command": "/status",
+            "id": "123",
+            "allowed": true
+          },
+          "advanced": {
+            "memoryWrite": false,
+            "rateLimited": false,
+            "voiceNote": false
+          },
+          "branch": "continue",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: message"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: message"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "19-translation-quality-gate",
+    "title": "Translation Quality Gate",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "19-translation-quality-gate",
+          "runId": "run_4c3fd86a",
+          "result": {
+            "placeholdersPreserved": true
+          },
+          "advanced": {
+            "qualityScore": 0.8333333333333333,
+            "glossaryOk": true,
+            "inHouse": true
+          },
+          "branch": "continue",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: source"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: source"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "20-website-monitoring",
+    "title": "Website and Information Monitoring Alerts",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "20-website-monitoring",
+          "runId": "run_24192236",
+          "result": {
+            "alert": true
+          },
+          "advanced": {
+            "severity": "critical",
+            "flapSuppressed": false,
+            "dedupeKey": "critical:503",
+            "target": "configured-at-runtime"
+          },
+          "branch": "hold",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: status"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: status"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "21-seo-research-agent",
+    "title": "SEO Research and Reporting Agent",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "21-seo-research-agent",
+          "runId": "run_9500e8d1",
+          "result": {
+            "priority": [
+              "n8n",
+              "AI"
+            ]
+          },
+          "advanced": {
+            "scores": [
+              {
+                "term": "n8n",
+                "score": 47.61904761904762
+              },
+              {
+                "term": "AI",
+                "score": 24.691358024691358
+              }
+            ],
+            "sqlGuard": null,
+            "limitEnforced": true
+          },
+          "branch": "continue",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: keywords"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: keywords"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "22-ecommerce-support-shipment",
+    "title": "E-commerce Support and Shipment Tracking",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "22-ecommerce-support-shipment",
+          "runId": "run_f210280c",
+          "result": {
+            "escalate": true,
+            "notify": false
+          },
+          "advanced": {
+            "carrier": "carrier-agnostic",
+            "tracking": null,
+            "orderId": null,
+            "piiMasked": true,
+            "customerMessageSent": false
+          },
+          "branch": "hold",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: status"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: status"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "23-knowledge-base-sync",
+    "title": "Knowledge Base Sync (Notion to pgvector)",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "23-knowledge-base-sync",
+          "runId": "run_c4fc5aa3",
+          "result": {
+            "upsert": [
+              "a",
+              "b"
+            ]
+          },
+          "advanced": {
+            "removed": [],
+            "chunkHashes": [
+              "a:dda1e2",
+              "b:c4974b"
+            ],
+            "incremental": true
+          },
+          "branch": "continue",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: local"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: local"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "24-employee-onboarding-helpdesk",
+    "title": "Employee Onboarding and Helpdesk Bot",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "24-employee-onboarding-helpdesk",
+          "runId": "run_1ffa2538",
+          "result": {
+            "tasks": [
+              "HR paperwork",
+              "Security training",
+              "Repository access review"
+            ],
+            "approval": true
+          },
+          "advanced": {
+            "checklist": {
+              "total": 3,
+              "done": 0
+            },
+            "accessRequestNeedsManager": true,
+            "reminder": true
+          },
+          "branch": "hold",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: role"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: role"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "25-visual-regression-pipeline",
+    "title": "Software Test and Visual Regression Pipeline",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "25-visual-regression-pipeline",
+          "runId": "run_fe522d00",
+          "result": {
+            "deploy": false,
+            "failed": [
+              "integration"
+            ]
+          },
+          "advanced": {
+            "pixelDiff": null,
+            "flakyRetry": true,
+            "issueOpened": false
+          },
+          "branch": "hold",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: tests"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: tests"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "26-security-alert-triage",
+    "title": "Security Alert Triage and Enrichment",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "26-security-alert-triage",
+          "runId": "run_691929cf",
+          "result": {
+            "priority": "P1",
+            "humanReview": true
+          },
+          "advanced": {
+            "mitre": "T1110",
+            "containmentBlocked": true,
+            "redacted": "",
+            "ticket": "not-created-in-demo"
+          },
+          "branch": "hold",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: severity"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: severity"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "27-mcp-tool-policy-gateway",
+    "title": "MCP and Tool Policy Gateway",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "27-mcp-tool-policy-gateway",
+          "runId": "run_26753d78",
+          "result": {
+            "allowed": true,
+            "requiresApproval": false
+          },
+          "advanced": {
+            "hmac": {
+              "checked": false,
+              "valid": null
+            },
+            "denyByDefault": true,
+            "audit": true
+          },
+          "branch": "continue",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: tool"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: tool"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "28-ai-model-router",
+    "title": "AI Model Router with Fallback and Cost Log",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "28-ai-model-router",
+          "runId": "run_b3eaaf74",
+          "result": {
+            "tier": "economy"
+          },
+          "advanced": {
+            "model": "gemini-flash-or-groq-free",
+            "fallback": [
+              "gemini-flash-free",
+              "groq-free",
+              "openrouter-free"
+            ],
+            "budgetBlocked": false,
+            "estimatedUsd": 0,
+            "circuit": "closed"
+          },
+          "branch": "continue",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: complexity"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: complexity"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "29-construction-project-tracker",
+    "title": "Construction Project Tracker and Photo Reports",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "29-construction-project-tracker",
+          "runId": "run_c0759e5f",
+          "result": {
+            "scheduleVariance": -15,
+            "budgetRemaining": 100,
+            "review": true
+          },
+          "advanced": {
+            "overdue": true,
+            "photoSummary": null,
+            "escalation": false
+          },
+          "branch": "hold",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: planned"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: planned"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "30-workflow-health-monitor",
+    "title": "Enterprise Workflow Health Monitor",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "30-workflow-health-monitor",
+          "runId": "run_3ea4c60d",
+          "result": {
+            "scaleReview": true,
+            "incident": true
+          },
+          "advanced": {
+            "severity": "page",
+            "silent": true,
+            "selfHeal": false,
+            "digest": true
+          },
+          "branch": "hold",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: queue"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: queue"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "31-restaurant-voice-ordering",
+    "title": "Restaurant Voice Ordering Agent",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "31-restaurant-voice-ordering",
+          "runId": "run_b1c1a35a",
+          "result": {
+            "lines": [
+              {
+                "sku": "pz-m",
+                "name": "margherita",
+                "qty": 2,
+                "price": 12
+              }
+            ],
+            "refused": [],
+            "handoff": false,
+            "sendToKitchen": false
+          },
+          "advanced": {
+            "allergenRule": "refuse declared allergens",
+            "approvalRequired": true
+          },
+          "branch": "continue",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: caller"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: caller"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  },
+  {
+    "slug": "32-spend-approval-escalation",
+    "title": "Spend Approval with Escalation",
+    "import": "imported",
+    "checks": {
+      "happy": {
+        "status": 200,
+        "ok": true,
+        "body": {
+          "ok": true,
+          "project": "32-spend-approval-escalation",
+          "runId": "run_a1831044",
+          "result": {
+            "tier": "director",
+            "approver": "director",
+            "status": "pending_approval",
+            "fourEyes": true
+          },
+          "advanced": {
+            "slaHours": 8,
+            "audit": "append-only",
+            "currency": "USD",
+            "category": "software"
+          },
+          "branch": "hold",
+          "integration": {
+            "ok": true,
+            "status": 200,
+            "alert": null,
+            "mocked": true
+          },
+          "alerts": [],
+          "httpStatus": 200,
+          "_respond": true
+        }
+      },
+      "empty": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: requester"
+      },
+      "array": {
+        "status": 400,
+        "error": "Expected a JSON object"
+      },
+      "missing": {
+        "status": 400,
+        "alert": "validation_failed",
+        "error": "Missing required field: requester"
+      },
+      "malformed": {
+        "status": 422,
+        "snippet": "{\"code\":422,\"message\":\"Failed to parse request body\",\"hint\":\"Expected ':' after property name in JSON at position 6 (line 1 column 7)\"}"
+      },
+      "http500": {
+        "status": 502,
+        "alert": "integration_failed",
+        "resultOk": true,
+        "hits": 2
+      },
+      "http400": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "timeout": {
+        "status": 502,
+        "alert": "integration_failed"
+      },
+      "forced": {
+        "status": 500,
+        "alertDelivered": true,
+        "snippet": "{\"message\":\"Error in workflow\"}"
+      }
+    },
+    "status": "executed",
+    "notes": [],
+    "malformedNoted": true
+  }
+]

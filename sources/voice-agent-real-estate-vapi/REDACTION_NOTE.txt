@@ -1,0 +1,6 @@
+Upstream workflow.json contained a hard-coded Authorization bearer token on the Vapi HTTP node.
+That token was replaced with "Bearer REDACTED" before this copy was saved. Treat the original token as compromised. Do not use it.
+
+The same node also contained account-specific assistantId and phoneNumberId values. Those resource ids were replaced with REDACTED_RESOURCE_ID.
+
+Khin's workflow does not copy this request. It references an n8n credential by name and reads configuration from the environment.

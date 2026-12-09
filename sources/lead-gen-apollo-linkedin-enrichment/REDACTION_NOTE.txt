@@ -1,0 +1,4 @@
+Secrets were present in the upstream JSON and were replaced with REDACTED before this copy was saved.
+Do not treat any historical token as usable. Khin's workflows reference n8n credentials by name only.
+Redaction count: 1
+Kinds: bearer-token

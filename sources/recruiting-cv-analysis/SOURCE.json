@@ -1,0 +1,43 @@
+{
+  "slug": "recruiting-cv-analysis",
+  "repo": "enescingoz/awesome-n8n-templates",
+  "repo_url": "https://github.com/enescingoz/awesome-n8n-templates",
+  "license": "CC-BY-4.0",
+  "path": "OpenAI_and_LLMs/AI Automated HR Workflow for CV Analysis and Candidate Evaluation.json",
+  "raw_url": "https://raw.githubusercontent.com/enescingoz/awesome-n8n-templates/main/OpenAI_and_LLMs/AI%20Automated%20HR%20Workflow%20for%20CV%20Analysis%20and%20Candidate%20Evaluation.json",
+  "sha256_after_redaction": "10d89affc14be30a60569c3011c35b4baf55a424550813f2904798c872f556bc",
+  "bytes": 14438,
+  "redaction_count": 0,
+  "redaction_kinds": [],
+  "node_count": 18,
+  "credential_types": [
+    "googleDriveOAuth2Api",
+    "googleSheetsOAuth2Api",
+    "openAiApi"
+  ],
+  "node_names": [
+    "On form submission",
+    "Extract from File",
+    "Qualifications",
+    "Summarization Chain",
+    "Merge",
+    "Profile Wanted",
+    "Google Sheets",
+    "Structured Output Parser",
+    "HR Expert",
+    "Personal Data",
+    "Upload CV",
+    "OpenAI",
+    "Sticky Note",
+    "Sticky Note1",
+    "Sticky Note2",
+    "Sticky Note3",
+    "Sticky Note4",
+    "Sticky Note5"
+  ],
+  "sticky_author_hints": [
+    "This workflow automates the process of handling job applications by extracting relevant information from submitted CVs, analyzing the candidate's qualifications against a predefine",
+    "Characteristics of the profile sought by the company that intends to hire the candidate"
+  ],
+  "workflow_name": "HR-focused automation pipeline with AI"
+}
