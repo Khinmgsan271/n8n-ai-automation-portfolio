@@ -1,0 +1,159 @@
+{
+  "name": "00 Portfolio Error Handler",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Portfolio error handler\n\nRuns when another portfolio workflow fails in production.\nPosts a sanitized alert to MOCK_BASE_URL/alerts and always keeps a logged message on the error output.\nDo not set this workflow as its own error workflow.",
+        "height": 260,
+        "width": 420,
+        "color": 3
+      },
+      "id": "0e55f75b-d272-4cf2-af99-197e59d51d06",
+      "name": "Design notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        -80
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "e4c7c2b0-2f5a-400c-a22b-60096573c177",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "function readEnv(name, fallback) {\n  try {\n    if (typeof $env !== \"undefined\" && $env && $env[name] != null && String($env[name]) !== \"\") return String($env[name]);\n  } catch (e) {}\n  return fallback;\n}\nconst item = $input.first().json || {};\nconst execution = item.execution || {};\nconst error = execution.error || {};\nconst message = String(error.message || \"Workflow failed\").slice(0, 300);\nconst workflowName = (item.workflow && item.workflow.name) || \"unknown\";\nconst baseUrl = readEnv(\"MOCK_BASE_URL\", \"http://127.0.0.1:8787\").replace(/\\/$/, \"\");\nreturn [{ json: {\n  alert: \"error_workflow\",\n  message: message,\n  workflowName: workflowName,\n  executionId: execution.id || null,\n  integration: {\n    url: baseUrl + \"/alerts\",\n    body: { alert: \"error_workflow\", message: message, workflowName: workflowName, executionId: execution.id || null }\n  }\n} }];"
+      },
+      "id": "61faf54a-03a4-4428-af4c-ceeec34cdf08",
+      "name": "Format alert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.integration.url }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.integration.body) }}",
+        "options": {
+          "timeout": 800
+        }
+      },
+      "id": "09aa9bd6-87ab-480b-a249-0ec330982582",
+      "name": "Alert HTTP",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        560,
+        80
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 100,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const item = $input.first().json || {};\nlet prior = null;\ntry { prior = $(\"Format alert\").first().json; } catch (e) { prior = null; }\nreturn [{ json: { alert: \"error_workflow\", message: (prior && prior.message) || \"Workflow failed\", workflowName: prior && prior.workflowName, delivered: item.ok === true || item.mocked === true } }];"
+      },
+      "id": "c791361c-5576-43be-aa75-665997621b5d",
+      "name": "Alert record",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        860,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "let prior = null;\ntry { prior = $(\"Format alert\").first().json; } catch (e) { prior = null; }\nconst failure = $input.first().json || {};\nconst raw = String((failure.error && failure.error.message) || failure.message || \"Alert delivery failed\");\nreturn [{ json: { alert: \"error_workflow\", message: (prior && prior.message) || \"Workflow failed\", workflowName: prior && prior.workflowName, delivered: false, deliveryError: raw.slice(0, 240) } }];"
+      },
+      "id": "6d4b0c3d-5b95-4bdb-a4cf-34c9d3fab081",
+      "name": "Alert delivery failed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        860,
+        200
+      ]
+    }
+  ],
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Format alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format alert": {
+      "main": [
+        [
+          {
+            "node": "Alert HTTP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alert HTTP": {
+      "main": [
+        [
+          {
+            "node": "Alert record",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Alert delivery failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "UTC",
+    "saveManualExecutions": true
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "portfolio": {
+      "author": "Khin Mg San",
+      "slug": "00-error-handler",
+      "role": "error-handler"
+    }
+  },
+  "tags": []
+}

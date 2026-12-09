@@ -1,0 +1,47 @@
+{
+  "slug": "voice-agent-real-estate-vapi",
+  "repo": "Awaisali36/Outbound-Real-State-Voice-AI-Agent-",
+  "repo_url": "https://github.com/Awaisali36/Outbound-Real-State-Voice-AI-Agent-",
+  "license": "MIT",
+  "path": "n8n workflow /Protect_fortunes_voice_agent.json",
+  "raw_url": "https://raw.githubusercontent.com/Awaisali36/Outbound-Real-State-Voice-AI-Agent-/main/n8n%20workflow%20/Protect_fortunes_voice_agent.json",
+  "sha256_after_redaction": "4c0bf953964ba12cc0894a73ac66ab1b44468a9f8b18affef2f0d241442f4ef7",
+  "bytes": 75709,
+  "redaction_count": 1,
+  "redaction_kinds": [
+    "bearer-token"
+  ],
+  "node_count": 22,
+  "credential_types": [
+    "airtableTokenApi",
+    "gmailOAuth2",
+    "httpHeaderAuth",
+    "twilioApi"
+  ],
+  "node_names": [
+    "Start Marketing Call (VAPI)",
+    "VAPI Call Response Webhook",
+    "Sticky Note",
+    "Format and Extract only Required data",
+    "If2",
+    "Respond to Webhook2",
+    "Sticky Note4",
+    "HTTP Request",
+    "Check Availability",
+    "Get UUID Of Event Types",
+    "Get User URI",
+    "Edit Fields",
+    "Edit Fields1",
+    "Get Schedule UUID",
+    "Add Default slot Time",
+    "Search records",
+    "Schedule Trigger",
+    "Send an SMS/MMS/WhatsApp message",
+    "Send a message",
+    "Create or update a record",
+    "If",
+    "Update record"
+  ],
+  "sticky_author_hints": [],
+  "workflow_name": "Protect_fortunes_voice_agent"
+}

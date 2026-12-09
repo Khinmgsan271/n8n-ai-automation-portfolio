@@ -1,0 +1,963 @@
+{
+  "name": "Khin | 32 Spend Approval with Escalation",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Spend Approval with Escalation\n\nPortfolio workflow by Khin Mg San. This is a demo design, not a client deployment.\n\nNew project for this portfolio, rewritten from the spend-routing template whose notes link to finamatik.com/work/approval-workflow. The n8n.io user was not confidently matched. Thresholds and the four-eyes flag are explicit and tested with a 40-dollar auto-approve edge.\n\nCredential name (live branch only): 32 Slack or Sheets (Header Auth)\nError workflow name: 00 Portfolio Error Handler\nDemo HTTP calls use MOCK_BASE_URL (fallback http://127.0.0.1:8787) and never a pasted secret.\nChanges were made. License: https://creativecommons.org/licenses/by/4.0/",
+        "height": 420,
+        "width": 420,
+        "color": 5
+      },
+      "id": "fbc93271-8197-45c1-a53e-7514fc2c9302",
+      "name": "Design notes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -720,
+        -160
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "9d9782fc-e55b-463e-acbd-36047988325f",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const body = {\"requester\":\"a@example.com\",\"amount\":1200,\"currency\":\"USD\",\"category\":\"software\"};\nreturn [{ json: { body: body, headers: {}, _channel: \"manual\", _respond: false } }];"
+      },
+      "id": "2c9aa11e-ff9b-41df-a09c-24ead66a7c42",
+      "name": "Demo fixture",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "khin-32-spend-approval-escalation",
+        "authentication": "none",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "40409226-aa4c-44cd-a08a-78c18b326391",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        240
+      ],
+      "webhookId": "ddd8d344-8202-468c-a4ed-81d580983b75"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const item = $input.first().json;\nif (item && (item._channel === \"manual\" || item._channel === \"webhook\") && Object.prototype.hasOwnProperty.call(item, \"body\")) {\n  return [{ json: item }];\n}\nconst body = item && Object.prototype.hasOwnProperty.call(item, \"body\") ? item.body : item;\nreturn [{ json: { body: body, headers: (item && item.headers) || {}, _channel: \"webhook\", _respond: true } }];"
+      },
+      "id": "e3bb4870-b214-4dbc-aa9c-7ec301441845",
+      "name": "Unwrap request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "function sha256Bytes(bytes) {\n  function rotr(n, x) { return (x >>> n) | (x << (32 - n)); }\n  const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];\n  const data = bytes.slice();\n  const bitLen = data.length * 8;\n  data.push(0x80);\n  while ((data.length % 64) !== 56) data.push(0);\n  const hi = Math.floor(bitLen / 0x100000000);\n  const lo = bitLen >>> 0;\n  for (let i = 3; i >= 0; i--) data.push((hi >>> (i * 8)) & 0xff);\n  for (let i = 3; i >= 0; i--) data.push((lo >>> (i * 8)) & 0xff);\n  let h0=0x6a09e667,h1=0xbb67ae85,h2=0x3c6ef372,h3=0xa54ff53a,h4=0x510e527f,h5=0x9b05688c,h6=0x1f83d9ab,h7=0x5be0cd19;\n  const w = new Array(64);\n  for (let i = 0; i < data.length; i += 64) {\n    for (let t = 0; t < 16; t++) w[t] = ((data[i+t*4]<<24)|(data[i+t*4+1]<<16)|(data[i+t*4+2]<<8)|data[i+t*4+3]) >>> 0;\n    for (let t = 16; t < 64; t++) {\n      const s0 = (rotr(7,w[t-15]) ^ rotr(18,w[t-15]) ^ (w[t-15]>>>3)) >>> 0;\n      const s1 = (rotr(17,w[t-2]) ^ rotr(19,w[t-2]) ^ (w[t-2]>>>10)) >>> 0;\n      w[t] = (w[t-16] + s0 + w[t-7] + s1) >>> 0;\n    }\n    let a=h0,b=h1,c=h2,d=h3,e=h4,f=h5,g=h6,h=h7;\n    for (let t = 0; t < 64; t++) {\n      const S1 = (rotr(6,e) ^ rotr(11,e) ^ rotr(25,e)) >>> 0;\n      const ch = ((e & f) ^ (~e & g)) >>> 0;\n      const temp1 = (h + S1 + ch + K[t] + w[t]) >>> 0;\n      const S0 = (rotr(2,a) ^ rotr(13,a) ^ rotr(22,a)) >>> 0;\n      const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;\n      const temp2 = (S0 + maj) >>> 0;\n      h=g; g=f; f=e; e=(d+temp1)>>>0; d=c; c=b; b=a; a=(temp1+temp2)>>>0;\n    }\n    h0=(h0+a)>>>0; h1=(h1+b)>>>0; h2=(h2+c)>>>0; h3=(h3+d)>>>0; h4=(h4+e)>>>0; h5=(h5+f)>>>0; h6=(h6+g)>>>0; h7=(h7+h)>>>0;\n  }\n  const out=[];\n  for (const x of [h0,h1,h2,h3,h4,h5,h6,h7]) for (let i=3;i>=0;i--) out.push((x>>>(i*8))&0xff);\n  return out;\n}\nfunction hex(bytes){return bytes.map(function(b){return b.toString(16).padStart(2,'0');}).join('');}\nfunction enc(s){const a=[]; const str=String(s); for (let i=0;i<str.length;i++) a.push(str.charCodeAt(i)&0xff); return a;}\nfunction hmacSha256(key, message) {\n  let k = enc(key);\n  if (k.length > 64) k = sha256Bytes(k);\n  while (k.length < 64) k.push(0);\n  const ip = k.map(function(b){return b ^ 0x36;});\n  const op = k.map(function(b){return b ^ 0x5c;});\n  const inner = sha256Bytes(ip.concat(enc(message)));\n  return hex(sha256Bytes(op.concat(inner)));\n}\nfunction readEnv(name, fallback) {\n  try {\n    if (typeof $env !== 'undefined' && $env && $env[name] != null && String($env[name]) !== '') return String($env[name]);\n  } catch (e) {}\n  return fallback;\n}\nfunction runIdFor(slug, data) {\n  const s = slug + '|' + JSON.stringify(data);\n  let h = 2166136261;\n  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }\n  return 'run_' + (h >>> 0).toString(16);\n}\nfunction redactPii(text) {\n  return String(text == null ? '' : text)\n    .replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/gi, '[email]')\n    .replace(/\\+?\\d[\\d\\s().-]{7,}\\d/g, '[phone]');\n}\nfunction num(v) { return typeof v === 'number' && Number.isFinite(v); }\nfunction str(v) { return typeof v === 'string'; }\nfunction arr(v) { return Array.isArray(v); }\nfunction fail(field, message) { return { ok:false, error: message || ('Missing required field: ' + field), alert:'validation_failed', httpStatus:400 }; }\nfunction checkFields(data, fields) {\n  for (let i = 0; i < fields.length; i++) {\n    const field = fields[i][0];\n    const type = fields[i][1];\n    const value = data[field];\n    if (value == null || value === '') return fail(field);\n    if (type === 'string' && !str(value)) return fail(field, field + ' must be a string');\n    if (type === 'number' && !num(value)) return fail(field, field + ' must be a finite number');\n    if (type === 'boolean' && typeof value !== 'boolean') return fail(field, field + ' must be a boolean');\n    if (type === 'array' && !arr(value)) return fail(field, field + ' must be an array');\n    if (type === 'object' && (typeof value !== 'object' || arr(value))) return fail(field, field + ' must be an object');\n  }\n  return null;\n}\nfunction rate(batch) {\n  return { batchSize: batch || 10, waitMsRecommended: 1000, applied: false, note: 'The live branch waits 1s before the provider call. The demo path does not sleep.' };\n}\nfunction getSpec(slug) {\n  const menu = [\n    { sku:'pz-m', name:'margherita', price:12, allergens:['gluten'] },\n    { sku:'cake', name:'nut cake', price:6, allergens:['nuts'] }\n  ];\n  const specs = {\n    '01-multi-agent-operations-hub': {\n      fields:[['request','string'],['budget','number']],\n      demo:{ request:'research suppliers', budget:100 },\n      expected:{ route:'research', approval:true },\n      compute: function(d) {\n        const route = /research/i.test(d.request) ? 'research' : 'planning';\n        const approval = d.budget > 50;\n        const research = { agent:'research', selected: route === 'research', brief: d.request };\n        const writer = { agent:'writer', draft: route + ' brief: ' + d.request };\n        const qa = { agent:'qa', pass: d.request.trim().length > 0, issues:[] };\n        const needsHuman = !approval || !qa.pass;\n        return { result:{ route:route, approval:approval }, advanced:{ research:research, writer:writer, qa:qa, needsHuman:needsHuman, costLog:{ estimatedUsd:0, tier:'demo-no-llm', inputChars:d.request.length }, memory:'postgres-ready' }, gate: needsHuman };\n      }\n    },\n    '02-support-rag-citations': {\n      fields:[['question','string'],['docs','array']],\n      demo:{ question:'refund', docs:[{ text:'refund within 30 days' },{ text:'shipping takes 5 days' }] },\n      expected:{ matches:[{ text:'refund within 30 days' }] },\n      check: function(d) {\n        for (let i=0;i<d.docs.length;i++) if (!d.docs[i] || !str(d.docs[i].text)) return 'docs[' + i + '].text must be a string';\n        return null;\n      },\n      edges:[{ name:'no citation fallback', body:{ question:'warranty', docs:[{ text:'refund within 30 days' }] }, expected:{ matches:[] }, gate:true }],\n      compute: function(d) {\n        const q = d.question.toLowerCase();\n        const matches = d.docs.filter(function(x){ return String(x.text).toLowerCase().indexOf(q) !== -1; });\n        const confidence = matches.length ? Math.min(1, 0.55 + matches.length * 0.15) : 0;\n        const citations = matches.map(function(m, i){ return { source: m.source || ('doc-' + (i+1)), quote: m.text }; });\n        const fallbackHuman = confidence < 0.4;\n        return { result:{ matches:matches }, advanced:{ citations:citations, confidence:confidence, fallbackHuman:fallbackHuman, unanswered: fallbackHuman ? d.question : null }, gate: fallbackHuman };\n      }\n    },\n    '03-outbound-voice-agent': {\n      fields:[['transcript','string'],['phone','string']],\n      demo:{ transcript:'book appointment', phone:'123' },\n      expected:{ intent:'booking', callback:'123' },\n      compute: function(d) {\n        const intent = /book/i.test(d.transcript) ? 'booking' : 'support';\n        const consent = d.consent === true;\n        const dnc = d.dnc === true;\n        const hour = d.localHour == null ? null : Number(d.localHour);\n        const inWindow = hour != null && hour >= 9 && hour < 20;\n        const callAllowed = consent && !dnc && inWindow;\n        return { result:{ intent:intent, callback:d.phone }, advanced:{ consent:consent, dnc:dnc, inWindow:inWindow, callAllowed:callAllowed, callPlaced:false, reason: callAllowed ? 'ready_for_provider' : 'blocked_until_consent_dnc_and_call_window_pass', handoff: intent === 'support' }, gate: !callAllowed };\n      }\n    },\n    '04-lead-gen-enrichment': {\n      fields:[['budget','number'],['employees','number'],['email','string']],\n      demo:{ budget:5000, employees:20, email:'a@example.com' },\n      expected:{ score:100 },\n      edges:[{ name:'invalid mailbox still scores', body:{ budget:5000, employees:20, email:'not-an-email' }, expected:{ score:80 } }],\n      compute: function(d) {\n        const email = String(d.email).trim().toLowerCase();\n        const emailValid = /^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email);\n        const score = (d.budget >= 1000 ? 50 : 0) + (d.employees >= 10 ? 30 : 0) + (email.indexOf('@') !== -1 ? 20 : 0);\n        const domain = email.indexOf('@') === -1 ? '' : email.split('@')[1];\n        return { result:{ score:score }, advanced:{ emailValid:emailValid, domain:domain, dedupeKey: domain + '|' + email, enrichment:{ source:'synthetic-demo', compliant:true, note:'No Apollo or LinkedIn scraping. Connect a licensed enrichment API on the live branch.' }, deadLetter: !emailValid, rate: rate(25) }, gate: !emailValid || score < 70 };\n      }\n    },\n    '05-recruiting-screener': {\n      fields:[['required','array'],['skills','array']],\n      demo:{ required:['n8n','api'], skills:['n8n','python'] },\n      expected:{ matched:['n8n'], humanReview:true },\n      check: function(d) {\n        if (!d.required.every(function(s){ return str(s); })) return 'required must be an array of strings';\n        if (!d.skills.every(function(s){ return str(s); })) return 'skills must be an array of strings';\n        return null;\n      },\n      compute: function(d) {\n        const matched = d.required.filter(function(s){ return d.skills.indexOf(s) !== -1; });\n        const cv = d.cvText ? redactPii(d.cvText) : '';\n        const biasHits = [];\n        const raw = String(d.cvText || '') + ' ' + d.skills.join(' ');\n        if (/\\b(age|gender|religion|pregnant|nationality)\\b/i.test(raw)) biasHits.push('protected_attribute_language');\n        return { result:{ matched:matched, humanReview:true }, advanced:{ rubric:{ matched:matched.length, required:d.required.length }, piiRedacted: cv, biasFlags: biasHits, autoReject:false, interviewLink:null }, gate:true };\n      }\n    },\n    '06-ecommerce-order-routing': {\n      fields:[['sku','string'],['quantity','number'],['suppliers','array']],\n      demo:{ sku:'A', quantity:2, suppliers:[{ id:'S1', stock:3, cost:8 },{ id:'S2', stock:5, cost:7 }] },\n      expected:{ supplier:'S2', approval:true },\n      check: function(d) {\n        if (d.quantity <= 0) return 'quantity must be greater than 0';\n        for (let i=0;i<d.suppliers.length;i++) {\n          const s = d.suppliers[i];\n          if (!s || !str(s.id) || !num(s.stock) || !num(s.cost)) return 'suppliers[' + i + '] needs id, stock and cost';\n        }\n        return null;\n      },\n      edges:[{ name:'no supplier in stock', body:{ sku:'A', quantity:9, suppliers:[{ id:'S1', stock:3, cost:8 }] }, expected:{ supplier:null, approval:false }, gate:true }],\n      compute: function(d) {\n        const ranked = d.suppliers.filter(function(s){ return s.stock >= d.quantity; }).slice().sort(function(a,b){ return a.cost - b.cost; });\n        const supplier = ranked[0] ? ranked[0].id : null;\n        const approval = supplier != null;\n        return { result:{ supplier:supplier, approval:approval }, advanced:{ backorder: !approval, idempotencyKey: d.sku + ':' + d.quantity + ':' + (d.orderId || 'demo'), signatureRequired:true, rate: rate(20) }, gate: !approval };\n      }\n    },\n    '07-inventory-etl-sync': {\n      fields:[['stock','number'],['reserved','number'],['threshold','number']],\n      demo:{ stock:8, reserved:3, threshold:6 },\n      expected:{ available:5, reorder:true },\n      check: function(d) { if (d.reserved < 0 || d.stock < 0) return 'stock and reserved must be zero or positive'; return null; },\n      edges:[{ name:'bad row quarantined by type', body:{ stock:'8', reserved:3, threshold:6 }, error:'stock must be a finite number' }],\n      compute: function(d) {\n        const available = d.stock - d.reserved;\n        const reorder = available < d.threshold;\n        const quarantine = available < 0;\n        return { result:{ available:available, reorder:reorder }, advanced:{ quarantine:quarantine, cursor: d.cursor || null, upsert: !quarantine, reconciliation:{ sourceCount:1, accepted: quarantine ? 0 : 1 } }, gate: quarantine || reorder };\n      }\n    },\n    '08-email-triage-approval': {\n      fields:[['subject','string'],['sender','string']],\n      demo:{ subject:'Urgent invoice', sender:'vendor@example.com' },\n      expected:{ category:'finance', priority:'high' },\n      compute: function(d) {\n        const category = /invoice/i.test(d.subject) ? 'finance' : 'general';\n        const priority = /urgent/i.test(d.subject) ? 'high' : 'normal';\n        const external = String(d.sender).indexOf('@') !== -1;\n        return { result:{ category:category, priority:priority }, advanced:{ draftOnly:true, autoSend:false, slaHours: priority === 'high' ? 1 : 24, approval:'required', blockedNewExternalDomain: external }, gate: priority === 'high' };\n      }\n    },\n    '09-invoice-ocr-approval': {\n      fields:[['subtotal','number'],['tax','number'],['total','number']],\n      demo:{ subtotal:100, tax:7, total:107 },\n      expected:{ valid:true },\n      edges:[{ name:'tax mismatch', body:{ subtotal:100, tax:7, total:120 }, expected:{ valid:false }, gate:true }],\n      compute: function(d) {\n        const valid = Math.abs(d.subtotal + d.tax - d.total) < 0.01;\n        const needsApproval = !valid || d.total >= 1000;\n        const duplicate = d.duplicateOf ? true : false;\n        return { result:{ valid:valid }, advanced:{ needsApproval:needsApproval, duplicate:duplicate, poMatch: d.poNumber ? true : null, vendorAllowed: d.vendor ? true : null, exceptionQueue: !valid || duplicate }, gate: needsApproval || duplicate };\n      }\n    },\n    '10-financial-reporting': {\n      fields:[['revenue','array'],['expenses','array']],\n      demo:{ revenue:[100,200], expenses:[80,50] },\n      expected:{ revenue:300, expenses:130, profit:170 },\n      check: function(d) {\n        const all = d.revenue.concat(d.expenses);\n        for (let i=0;i<all.length;i++) if (!num(all[i])) return 'revenue and expenses must contain only finite numbers';\n        return null;\n      },\n      compute: function(d) {\n        const sum = function(a){ return a.reduce(function(x,y){ return x + y; }, 0); };\n        const revenue = sum(d.revenue), expenses = sum(d.expenses), profit = revenue - expenses;\n        const commentary = 'Revenue ' + revenue + ', expenses ' + expenses + ', profit ' + profit + '.';\n        const figures = commentary.match(/-?\\d+(?:\\.\\d+)?/g).map(Number);\n        const grounded = figures.every(function(n){ return n === revenue || n === expenses || n === profit; });\n        return { result:{ revenue:revenue, expenses:expenses, profit:profit }, advanced:{ commentary:commentary, grounded:grounded, sendBlockedUntilApproval:true }, gate: profit < 0 || !grounded };\n      }\n    },\n    '11-market-research-agent': {\n      fields:[['sources','array']],\n      demo:{ sources:[{ name:'A', relevance:8, credibility:9 },{ name:'B', relevance:9, credibility:3 }] },\n      expected:{ ranked:['A','B'] },\n      check: function(d) {\n        for (let i=0;i<d.sources.length;i++) {\n          const s = d.sources[i];\n          if (!s || !str(s.name) || !num(s.relevance) || !num(s.credibility)) return 'sources[' + i + '] needs name, relevance and credibility';\n        }\n        return null;\n      },\n      compute: function(d) {\n        const ranked = d.sources.map(function(s){ return { name:s.name, score: s.relevance * 0.4 + s.credibility * 0.6 }; }).sort(function(a,b){ return b.score - a.score; });\n        return { result:{ ranked: ranked.map(function(s){ return s.name; }) }, advanced:{ scores: ranked, citations: ranked.map(function(s){ return s.name; }), cache:'postgres-ready', fallbackModel:'groq-or-openrouter-free' }, gate:false };\n      }\n    },\n    '12-social-content-pipeline': {\n      fields:[['topic','string'],['channels','array']],\n      demo:{ topic:'automation', channels:['LinkedIn','Instagram'] },\n      expected:{ drafts:[{ channel:'LinkedIn', brief:'automation', approved:false },{ channel:'Instagram', brief:'automation', approved:false }] },\n      check: function(d) { if (!d.channels.every(str)) return 'channels must be an array of strings'; return null; },\n      compute: function(d) {\n        const banned = /(guaranteed returns|act now or else)/i.test(d.topic);\n        const drafts = d.channels.map(function(channel){ return { channel:channel, brief:d.topic, approved:false }; });\n        return { result:{ drafts:drafts }, advanced:{ brandBlocked: banned, publish:false, queue:'postgres', trends:'synthetic-only' }, gate: true };\n      }\n    },\n    '13-video-production-planner': {\n      fields:[['duration','number'],['scenes','number']],\n      demo:{ duration:30, scenes:3 },\n      expected:{ shots:[{ scene:1, start:0, end:10 },{ scene:2, start:10, end:20 },{ scene:3, start:20, end:30 }] },\n      check: function(d) {\n        if (!Number.isInteger(d.scenes) || d.scenes <= 0 || d.scenes > 200) return 'scenes must be a positive integer up to 200';\n        if (d.duration <= 0) return 'duration must be greater than 0';\n        return null;\n      },\n      compute: function(d) {\n        const shots = [];\n        for (let i=0;i<d.scenes;i++) shots.push({ scene:i+1, start:i*d.duration/d.scenes, end:(i+1)*d.duration/d.scenes });\n        return { result:{ shots:shots }, advanced:{ approvalRequired:true, storyboard: shots.map(function(s){ return 'Scene ' + s.scene; }), inHouse:true }, gate:true };\n      }\n    },\n    '14-crm-enrichment-sync': {\n      fields:[['deals','array']],\n      demo:{ deals:[{ value:1000, probability:0.5 },{ value:2000, probability:0.25 }] },\n      expected:{ weightedPipeline:1000 },\n      check: function(d) {\n        for (let i=0;i<d.deals.length;i++) {\n          const x = d.deals[i];\n          if (!x || !num(x.value) || !num(x.probability)) return 'deals[' + i + '] needs numeric value and probability';\n        }\n        return null;\n      },\n      compute: function(d) {\n        const weightedPipeline = d.deals.reduce(function(s,x){ return s + x.value * x.probability; }, 0);\n        const key = d.deals.map(function(x){ return x.value + '@' + x.probability; }).join('|');\n        return { result:{ weightedPipeline:weightedPipeline }, advanced:{ idempotencyKey:key, confidence: d.enrich === false ? 0 : 0.8, provider:'hubspot-or-pipedrive-via-live-branch', writeBlockedUntilApproval:true }, gate:false };\n      }\n    },\n    '15-appointment-booking-agent': {\n      fields:[['requested','string'],['busy','array'],['slots','array']],\n      demo:{ requested:'10:00', busy:['10:00'], slots:['10:00','11:00'] },\n      expected:{ available:false, alternatives:['11:00'] },\n      compute: function(d) {\n        const text = String(d.message || '');\n        const optOut = /\\bstop\\b/i.test(text);\n        const available = !optOut && d.busy.indexOf(d.requested) === -1;\n        const alternatives = d.slots.filter(function(x){ return d.busy.indexOf(x) === -1; });\n        return { result:{ available:available, alternatives:alternatives }, advanced:{ optOut:optOut, timezone:d.timezone || 'UTC', reminderCadenceHours:[24,2], smsSent:false }, gate: !available || optOut };\n      }\n    },\n    '16-document-qa-assistant': {\n      fields:[['text','string']],\n      demo:{ text:'Invoice: INV-123 Total: 99.50' },\n      expected:{ invoice:'INV-123', total:99.5 },\n      compute: function(d) {\n        const invoice = (String(d.text).match(/INV-\\d+/) || [null])[0];\n        const totalMatch = String(d.text).match(/Total: (\\d+\\.\\d+)/);\n        const total = totalMatch ? Number(totalMatch[1]) : 0;\n        const grounded = (invoice == null || d.text.indexOf(invoice) !== -1) && (total === 0 || d.text.indexOf(total.toFixed(2)) !== -1);\n        return { result:{ invoice:invoice, total:total }, advanced:{ page: d.page || null, citation: invoice, grounded:grounded, reingestKey: invoice || 'unparsed' }, gate: !grounded };\n      }\n    },\n    '17-whatsapp-lead-router': {\n      fields:[['message','string']],\n      demo:{ message:'where is my order' },\n      expected:{ queue:'orders', send:false },\n      compute: function(d) {\n        const spam = /\\b(crypto giveaway|free money)\\b/i.test(d.message);\n        const queue = /order/i.test(d.message) ? 'orders' : 'general';\n        const intent = spam ? 'spam' : (queue === 'orders' ? 'support' : 'sales');\n        const hour = d.localHour == null ? null : Number(d.localHour);\n        const open = hour == null ? null : (hour >= 9 && hour < 18);\n        return { result:{ queue:queue, send:false }, advanced:{ intent:intent, businessHours:open, templateFallback: open === false, handoff: spam || intent === 'sales', state:'postgres' }, gate: spam };\n      }\n    },\n    '18-telegram-assistant': {\n      fields:[['message','string']],\n      demo:{ message:'/status 123' },\n      expected:{ command:'/status', id:'123', allowed:true },\n      compute: function(d) {\n        const parts = d.message.trim().split(/\\s+/);\n        const command = parts[0];\n        const id = parts.length > 1 ? parts[1] : null;\n        const allowed = command === '/status' || command === '/help';\n        const chatAllowed = d.chatId == null ? true : String(d.chatId) === String(d.allowChatId || d.chatId);\n        return { result:{ command:command, id:id, allowed: allowed && chatAllowed }, advanced:{ memoryWrite:false, rateLimited:false, voiceNote:false }, gate: !(allowed && chatAllowed) };\n      }\n    },\n    '19-translation-quality-gate': {\n      fields:[['source','string'],['translation','string']],\n      demo:{ source:'Hello {name}', translation:'Bonjour {name}' },\n      expected:{ placeholdersPreserved:true },\n      edges:[{ name:'dropped placeholder', body:{ source:'Hello {name}', translation:'Bonjour' }, expected:{ placeholdersPreserved:false }, gate:true }],\n      compute: function(d) {\n        const tokens = function(s){ return (String(s).match(/\\{[^}]+\\}/g) || []).slice().sort().join(); };\n        const placeholdersPreserved = tokens(d.source) === tokens(d.translation);\n        const ratio = d.translation.length / Math.max(1, d.source.length);\n        const glossaryOk = !d.glossary || d.glossary.every(function(term){ return d.translation.toLowerCase().indexOf(String(term).toLowerCase()) !== -1; });\n        return { result:{ placeholdersPreserved:placeholdersPreserved }, advanced:{ qualityScore: placeholdersPreserved && glossaryOk ? Math.max(0, 1 - Math.abs(1 - ratio)) : 0, glossaryOk:glossaryOk, inHouse:true }, gate: !placeholdersPreserved || !glossaryOk };\n      }\n    },\n    '20-website-monitoring': {\n      fields:[['status','number'],['latencyMs','number']],\n      demo:{ status:503, latencyMs:1500 },\n      expected:{ alert:true },\n      edges:[{ name:'healthy probe', body:{ status:200, latencyMs:80 }, expected:{ alert:false }, gate:false }],\n      compute: function(d) {\n        const alert = d.status >= 500 || d.latencyMs > 1000;\n        const severity = d.status >= 500 ? 'critical' : (d.latencyMs > 1000 ? 'warning' : 'ok');\n        const flap = d.previousAlert === true && alert === true && d.previousSeverity === severity;\n        return { result:{ alert:alert }, advanced:{ severity:severity, flapSuppressed: flap, dedupeKey: severity + ':' + d.status, target:d.url || 'configured-at-runtime' }, gate: alert && !flap };\n      }\n    },\n    '21-seo-research-agent': {\n      fields:[['keywords','array']],\n      demo:{ keywords:[{ term:'n8n', volume:1000, difficulty:20 },{ term:'AI', volume:2000, difficulty:80 }] },\n      expected:{ priority:['n8n','AI'] },\n      check: function(d) {\n        for (let i=0;i<d.keywords.length;i++) {\n          const k = d.keywords[i];\n          if (!k || !str(k.term) || !num(k.volume) || !num(k.difficulty)) return 'keywords[' + i + '] needs term, volume and difficulty';\n        }\n        return null;\n      },\n      compute: function(d) {\n        const copy = d.keywords.map(function(k){ return { term:k.term, volume:k.volume, difficulty:k.difficulty, score: k.volume / (k.difficulty + 1) }; });\n        copy.sort(function(a,b){ return b.score - a.score; });\n        let sqlGuard = null;\n        if (d.query) {\n          const q = String(d.query);\n          sqlGuard = /^\\s*select\\b/i.test(q) && /\\blimit\\s+\\d+/i.test(q) && !/(;|--|\\/\\*|\\b(insert|update|delete|drop|alter)\\b)/i.test(q);\n          if (!sqlGuard) return { result:{ priority: copy.map(function(k){ return k.term; }) }, advanced:{ sqlGuard:false, rejectedQuery:true }, gate:true };\n        }\n        return { result:{ priority: copy.map(function(k){ return k.term; }) }, advanced:{ scores: copy.map(function(k){ return { term:k.term, score:k.score }; }), sqlGuard: sqlGuard, limitEnforced:true }, gate:false };\n      }\n    },\n    '22-ecommerce-support-shipment': {\n      fields:[['status','string'],['daysLate','number']],\n      demo:{ status:'delayed', daysLate:2 },\n      expected:{ escalate:true, notify:false },\n      compute: function(d) {\n        const escalate = d.status === 'delayed' && d.daysLate >= 2;\n        const notify = d.allowNotify === true && escalate;\n        return { result:{ escalate:escalate, notify:notify }, advanced:{ carrier:d.carrier || 'carrier-agnostic', tracking:d.tracking || null, orderId:d.orderId || null, piiMasked:true, customerMessageSent:false }, gate: escalate };\n      }\n    },\n    '23-knowledge-base-sync': {\n      fields:[['local','array'],['remote','array']],\n      demo:{ local:[{ id:'a', version:1 }], remote:[{ id:'a', version:2 },{ id:'b', version:1 }] },\n      expected:{ upsert:['a','b'] },\n      check: function(d) {\n        const lists = [['local', d.local], ['remote', d.remote]];\n        for (let p=0;p<lists.length;p++) {\n          for (let i=0;i<lists[p][1].length;i++) {\n            const row = lists[p][1][i];\n            if (!row || !str(row.id) || !num(row.version)) return lists[p][0] + '[' + i + '] needs id and version';\n          }\n        }\n        return null;\n      },\n      compute: function(d) {\n        const upsert = d.remote.filter(function(r){ return !d.local.some(function(l){ return l.id === r.id && l.version >= r.version; }); }).map(function(r){ return r.id; });\n        const removed = d.local.filter(function(l){ return !d.remote.some(function(r){ return r.id === l.id; }); }).map(function(l){ return l.id; });\n        const hashes = upsert.map(function(id){ return id + ':' + runIdFor('chunk', { id:id }).slice(-6); });\n        return { result:{ upsert:upsert }, advanced:{ removed:removed, chunkHashes:hashes, incremental:true }, gate:false };\n      }\n    },\n    '24-employee-onboarding-helpdesk': {\n      fields:[['role','string'],['start','string']],\n      demo:{ role:'developer', start:'2027-01-01' },\n      expected:{ tasks:['HR paperwork','Security training','Repository access review'], approval:true },\n      compute: function(d) {\n        const tasks = ['HR paperwork','Security training'].concat(d.role === 'developer' ? ['Repository access review'] : []);\n        return { result:{ tasks:tasks, approval:true }, advanced:{ checklist:{ total:tasks.length, done:0 }, accessRequestNeedsManager: d.role === 'developer', reminder:true }, gate:true };\n      }\n    },\n    '25-visual-regression-pipeline': {\n      fields:[['tests','array']],\n      demo:{ tests:[{ name:'unit', pass:true },{ name:'integration', pass:false }] },\n      expected:{ deploy:false, failed:['integration'] },\n      check: function(d) {\n        for (let i=0;i<d.tests.length;i++) if (!d.tests[i] || !str(d.tests[i].name) || typeof d.tests[i].pass !== 'boolean') return 'tests[' + i + '] needs name and pass';\n        return null;\n      },\n      compute: function(d) {\n        const deploy = d.tests.every(function(t){ return t.pass; });\n        const failed = d.tests.filter(function(t){ return !t.pass; }).map(function(t){ return t.name; });\n        const diff = num(d.pixelDiff) ? d.pixelDiff : null;\n        const visualFail = diff != null && diff > (num(d.diffThreshold) ? d.diffThreshold : 0.02);\n        return { result:{ deploy: deploy && !visualFail, failed: failed.concat(visualFail ? ['visual'] : []) }, advanced:{ pixelDiff:diff, flakyRetry: failed.length === 1, issueOpened:false }, gate: !(deploy && !visualFail) };\n      }\n    },\n    '26-security-alert-triage': {\n      fields:[['severity','number'],['assetCritical','boolean']],\n      demo:{ severity:9, assetCritical:true },\n      expected:{ priority:'P1', humanReview:true },\n      compute: function(d) {\n        const priority = d.severity >= 8 && d.assetCritical ? 'P1' : 'P2';\n        const technique = d.severity >= 8 ? 'T1110' : 'T1046';\n        return { result:{ priority:priority, humanReview:true }, advanced:{ mitre:technique, containmentBlocked: d.humanApproved !== true, redacted: redactPii(d.detail || ''), ticket:'not-created-in-demo' }, gate:true };\n      }\n    },\n    '27-mcp-tool-policy-gateway': {\n      fields:[['tool','string'],['args','object']],\n      demo:{ tool:'search_jobs', args:{ query:'n8n' } },\n      expected:{ allowed:true, requiresApproval:false },\n      compute: function(d) {\n        const allowList = ['search_jobs','get_job'];\n        const listed = allowList.indexOf(d.tool) !== -1;\n        let hmac = { checked:false, valid:null };\n        if (d.signature != null || d.signedAt != null) {\n          const secret = readEnv('MCP_HMAC_SECRET', 'demo-secret');\n          const expected = hmacSha256(secret, String(d.signedAt) + '.' + String(d.tool));\n          const fresh = num(d.signedAt) && Math.abs(Date.now() - d.signedAt) <= 300000;\n          hmac = { checked:true, valid: !!(fresh && expected === String(d.signature).toLowerCase()), fresh:fresh };\n        }\n        const allowed = listed && (!hmac.checked || hmac.valid === true);\n        return { result:{ allowed:allowed, requiresApproval: !allowed }, advanced:{ hmac:hmac, denyByDefault:true, audit:true }, gate: !allowed };\n      }\n    },\n    '28-ai-model-router': {\n      fields:[['complexity','number'],['budget','number']],\n      demo:{ complexity:2, budget:0.05 },\n      expected:{ tier:'economy' },\n      edges:[{ name:'premium when budget allows', body:{ complexity:8, budget:0.2 }, expected:{ tier:'premium' } }],\n      compute: function(d) {\n        const tier = d.complexity > 5 && d.budget >= 0.1 ? 'premium' : 'economy';\n        const paidRequested = d.forcePaid === true;\n        const budgetBlocked = paidRequested && d.budget < 0.1;\n        const model = budgetBlocked ? null : (tier === 'premium' ? 'larger-free-fallback' : 'gemini-flash-or-groq-free');\n        return { result:{ tier:tier }, advanced:{ model:model, fallback:['gemini-flash-free','groq-free','openrouter-free'], budgetBlocked:budgetBlocked, estimatedUsd:0, circuit:'closed' }, gate: budgetBlocked };\n      }\n    },\n    '29-construction-project-tracker': {\n      fields:[['planned','number'],['actual','number'],['budget','number'],['spent','number']],\n      demo:{ planned:80, actual:65, budget:1000, spent:900 },\n      expected:{ scheduleVariance:-15, budgetRemaining:100, review:true },\n      compute: function(d) {\n        const scheduleVariance = d.actual - d.planned;\n        const budgetRemaining = d.budget - d.spent;\n        const review = d.actual < d.planned;\n        const overdue = scheduleVariance < 0;\n        return { result:{ scheduleVariance:scheduleVariance, budgetRemaining:budgetRemaining, review:review }, advanced:{ overdue:overdue, photoSummary: d.photoNote ? redactPii(d.photoNote) : null, escalation: overdue && budgetRemaining < 0 }, gate: review };\n      }\n    },\n    '30-workflow-health-monitor': {\n      fields:[['queue','number'],['failed','number'],['workers','number']],\n      demo:{ queue:12, failed:3, workers:2 },\n      expected:{ scaleReview:true, incident:true },\n      check: function(d) { if (d.workers <= 0) return 'workers must be greater than 0'; if (d.queue < 0 || d.failed < 0) return 'queue and failed must be zero or positive'; return null; },\n      edges:[{ name:'zero workers rejected', body:{ queue:1, failed:0, workers:0 }, error:'workers must be greater than 0' }],\n      compute: function(d) {\n        const scaleReview = d.queue / d.workers > 5;\n        const incident = d.failed >= 3;\n        const severity = incident ? 'page' : (scaleReview ? 'ticket' : 'ok');\n        return { result:{ scaleReview:scaleReview, incident:incident }, advanced:{ severity:severity, silent: incident, selfHeal:false, digest: severity !== 'ok' }, gate: incident || scaleReview };\n      }\n    },\n    '31-restaurant-voice-ordering': {\n      fields:[['caller','string'],['utterance','string'],['menu','array']],\n      demo:{ caller:'+15551212', utterance:'two margherita please', menu:menu, allergies:['nuts'] },\n      expected:{ lines:[{ sku:'pz-m', name:'margherita', qty:2, price:12 }], refused:[], handoff:false, sendToKitchen:false },\n      check: function(d) {\n        for (let i=0;i<d.menu.length;i++) {\n          const item = d.menu[i];\n          if (!item || !str(item.sku) || !str(item.name) || !num(item.price)) return 'menu[' + i + '] needs sku, name and price';\n        }\n        return null;\n      },\n      compute: function(d) {\n        const allergies = (d.allergies || []).map(function(a){ return String(a).toLowerCase(); });\n        const utterance = d.utterance.toLowerCase();\n        const lines = [];\n        const refused = [];\n        d.menu.forEach(function(item) {\n          const name = String(item.name).toLowerCase();\n          if (!name || utterance.indexOf(name) === -1) return;\n          const allergens = (item.allergens || []).map(function(a){ return String(a).toLowerCase(); });\n          const hit = allergens.filter(function(a){ return allergies.indexOf(a) !== -1; });\n          if (hit.length) { refused.push({ sku:item.sku, name:item.name, allergens:hit, reason:'allergen_refusal' }); return; }\n          let qty = 1;\n          const match = utterance.match(new RegExp('(\\\\d+)\\\\s+' + name.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&')));\n          if (match) qty = Number(match[1]);\n          else if (utterance.indexOf('two ' + name) !== -1) qty = 2;\n          lines.push({ sku:item.sku, name:item.name, qty:qty, price:item.price });\n        });\n        const handoff = lines.length === 0;\n        return { result:{ lines:lines, refused:refused, handoff:handoff, sendToKitchen:false }, advanced:{ allergenRule:'refuse declared allergens', approvalRequired:true }, gate: handoff || refused.length > 0 };\n      }\n    },\n    '32-spend-approval-escalation': {\n      fields:[['requester','string'],['amount','number'],['currency','string'],['category','string']],\n      demo:{ requester:'a@example.com', amount:1200, currency:'USD', category:'software' },\n      expected:{ tier:'director', approver:'director', status:'pending_approval', fourEyes:true },\n      check: function(d) { if (d.amount < 0) return 'amount must be zero or positive'; return null; },\n      edges:[{ name:'small auto approval', body:{ requester:'a@example.com', amount:40, currency:'USD', category:'snacks' }, expected:{ tier:'auto', approver:'auto', status:'auto_approved', fourEyes:false }, gate:false }],\n      compute: function(d) {\n        let tier = 'auto';\n        if (d.amount >= 1000) tier = 'director';\n        else if (d.amount >= 200) tier = 'manager';\n        const fourEyes = d.amount >= 1000;\n        const ooo = d.outOfOffice === true;\n        const approver = tier === 'auto' ? 'auto' : (ooo ? tier + '-deputy' : tier);\n        const status = tier === 'auto' && !ooo ? 'auto_approved' : 'pending_approval';\n        return { result:{ tier:tier, approver:approver, status:status, fourEyes:fourEyes }, advanced:{ slaHours: tier === 'director' ? 8 : 24, audit:'append-only', currency:d.currency, category:d.category }, gate: status !== 'auto_approved' };\n      }\n    }\n  };\n  return specs[slug] || null;\n}\nfunction validateProject(slug, data) {\n  if (!data || typeof data !== 'object' || Array.isArray(data)) return { ok:false, error:'Expected a JSON object', alert:'validation_failed', httpStatus:400 };\n  const spec = getSpec(slug);\n  if (!spec) return { ok:false, error:'Unknown project ' + slug, alert:'validation_failed', httpStatus:400 };\n  const missing = checkFields(data, spec.fields);\n  if (missing) return missing;\n  if (typeof spec.check === 'function') {\n    const extra = spec.check(data);\n    if (extra) return { ok:false, error:extra, alert:'validation_failed', httpStatus:400 };\n  }\n  return { ok:true, data:data, runId: runIdFor(slug, data) };\n}\nfunction processProject(slug, data) {\n  const spec = getSpec(slug);\n  const built = spec.compute(data);\n  return { result: built.result, advanced: built.advanced, gate: !!built.gate, runId: runIdFor(slug, data) };\n}\nfunction headerToken(headers) {\n  const h = headers || {};\n  return h['x-portfolio-token'] || h['X-Portfolio-Token'] || '';\n}\nfunction checkAuth(headers, channel) {\n  if (channel !== 'webhook') return null;\n  const token = readEnv('PORTFOLIO_WEBHOOK_TOKEN', '');\n  const allow = readEnv('PORTFOLIO_ALLOW_UNAUTHENTICATED', 'true') === 'true';\n  if (token) {\n    if (headerToken(headers) !== token) return 'Unauthorized webhook: X-Portfolio-Token does not match the configured token';\n    return null;\n  }\n  if (!allow) return 'Webhook is fail-closed. Set PORTFOLIO_WEBHOOK_TOKEN, or PORTFOLIO_ALLOW_UNAUTHENTICATED=true for a local demo.';\n  return null;\n}\nfunction decide(slug, item) {\n  const channel = item._channel || 'webhook';\n  const headers = item.headers || {};\n  const respond = !!item._respond;\n  const body = item.body;\n  const base = { _respond: respond, _channel: channel, project: slug };\n  if (body && typeof body === 'object' && !Array.isArray(body) && body.__forceUnhandled === true) {\n    return Object.assign({ forceUnhandled:true, valid:false, errorMessage:'Forced unhandled error for error-workflow test' }, base);\n  }\n  if (!body || typeof body !== 'object' || Array.isArray(body)) {\n    return Object.assign({ forceUnhandled:false, valid:false, ok:false, httpStatus:400, alert:'validation_failed', error:'Expected a JSON object' }, base);\n  }\n  if (JSON.stringify(body).length > 65536) {\n    return Object.assign({ forceUnhandled:false, valid:false, ok:false, httpStatus:400, alert:'validation_failed', error:'Payload too large' }, base);\n  }\n  const authError = checkAuth(headers, channel);\n  if (authError) {\n    return Object.assign({ forceUnhandled:false, valid:false, ok:false, httpStatus:401, alert:'unauthorized', error:authError }, base);\n  }\n  const control = {};\n  const data = {};\n  const keys = Object.keys(body);\n  for (let i=0;i<keys.length;i++) data[keys[i]] = body[keys[i]];\n  if ('forceHttpStatus' in data) { control.forceHttpStatus = Number(data.forceHttpStatus); delete data.forceHttpStatus; }\n  if (data.forceHttpTimeout) { control.forceHttpTimeout = true; delete data.forceHttpTimeout; }\n  if (data.useLive === true) { control.useLive = true; delete data.useLive; }\n  delete data.__forceUnhandled;\n  delete data.runId;\n  const checked = validateProject(slug, data);\n  if (!checked.ok) {\n    return Object.assign({ forceUnhandled:false, valid:false, ok:false, httpStatus:400, alert:'validation_failed', error:checked.error }, base);\n  }\n  const built = processProject(slug, checked.data);\n  return Object.assign({ forceUnhandled:false, valid:true, ok:true, httpStatus:200, data:checked.data, control:control, result:built.result, advanced:built.advanced, gate:built.gate, runId:built.runId }, base);\n}\nconst SLUG = \"32-spend-approval-escalation\";\nconst item = $input.first().json;\nreturn [{ json: decide(SLUG, item) }];"
+      },
+      "id": "dd10ac10-1794-41ae-aa6a-3a8a84130a72",
+      "name": "Validate and decide",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "ff53512e-3080-410e-ae62-542d59a9e8ec",
+              "leftValue": "={{ $json.forceUnhandled === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      },
+      "id": "360bb1ea-df4a-4599-a682-2e89b566feb3",
+      "name": "IF unhandled error",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1040,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "errorType": "errorMessage",
+        "errorMessage": "Forced unhandled error for error-workflow test"
+      },
+      "id": "8fd8784c-e52a-4144-a246-0b06dabd05d7",
+      "name": "Stop and Error",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1300,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "ad750438-312b-451c-a39f-8192689fc8b3",
+              "leftValue": "={{ $json.valid === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      },
+      "id": "2ee5cc3f-334c-4146-a759-8d84c757fc35",
+      "name": "IF input valid",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1300,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "ae036efc-44d6-4ad2-a7c5-675c58ab8a2d",
+              "leftValue": "={{ $json._respond === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      },
+      "id": "fe72b0da-07e4-4f9c-aea0-af5dcd90c6ed",
+      "name": "IF validation responds",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1560,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "df636f9c-5ca5-4706-a88e-853100914f02",
+              "leftValue": "={{ $json.httpStatus === 401 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      },
+      "id": "16ee20ab-661b-4e09-a897-44d67913ec5a",
+      "name": "IF client error 401",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1820,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 401,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Cache-Control",
+                "value": "no-store"
+              }
+            ]
+          }
+        }
+      },
+      "id": "01d60886-7b76-459a-a5c1-c8c0cfa8ba0a",
+      "name": "Respond 401",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        2080,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 400,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Cache-Control",
+                "value": "no-store"
+              }
+            ]
+          }
+        }
+      },
+      "id": "6cfa1f3c-3a03-4d2a-aff9-73c106e8c42c",
+      "name": "Respond 400",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        2080,
+        320
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "7bd64d54-5c94-483d-af4b-a650e6e0c1ef",
+      "name": "Validation result",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1820,
+        420
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "56235532-927c-4b33-aacb-c880492b2a82",
+              "leftValue": "={{ $json.gate === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      },
+      "id": "2a0a790b-ca50-4a5f-a359-02c8c41fddd3",
+      "name": "IF domain gate",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1560,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const item = $input.first().json;\nreturn [{ json: Object.assign({}, item, { branch: \"hold\" }) }];"
+      },
+      "id": "df68b24e-5e2c-4862-ab6b-4f3c3c2d3de2",
+      "name": "Queue for a person",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const item = $input.first().json;\nreturn [{ json: Object.assign({}, item, { branch: \"continue\" }) }];"
+      },
+      "id": "9df37c60-d4b4-449f-a4d6-99f3650586e2",
+      "name": "Ready to proceed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "function readEnv(name, fallback) {\n  try {\n    if (typeof $env !== \"undefined\" && $env && $env[name] != null && String($env[name]) !== \"\") return String($env[name]);\n  } catch (e) {}\n  return fallback;\n}\nconst item = $input.first().json;\nconst baseUrl = readEnv(\"MOCK_BASE_URL\", \"http://127.0.0.1:8787\").replace(/\\/$/, \"\");\nconst liveBase = readEnv(\"LIVE_API_BASE_URL\", \"\").replace(/\\/$/, \"\");\nconst ctrl = item.control || {};\nlet path = \"/integration/\" + item.project;\nif (ctrl.forceHttpTimeout) path += \"?mode=timeout\";\nelse if (ctrl.forceHttpStatus) path += \"?mode=\" + encodeURIComponent(String(ctrl.forceHttpStatus));\nreturn [{ json: Object.assign({}, item, { integration: {\n  url: baseUrl + path,\n  liveUrl: liveBase ? liveBase + path : \"\",\n  body: { project: item.project, runId: item.runId, result: item.result, branch: item.branch || null }\n} }) }];"
+      },
+      "id": "459fd424-ff14-4f17-a775-c7ce417867b9",
+      "name": "Prepare integration",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2100,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "a818ec81-bc60-49d2-a3b9-f80aad4d72b0",
+              "leftValue": "={{ $json.control.useLive === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      },
+      "id": "80450b82-a6a6-4383-a401-3383d7ebd74e",
+      "name": "IF live provider",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2360,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 1,
+        "unit": "seconds"
+      },
+      "id": "b2746518-7d02-4e9f-a58e-a53a3b6845d0",
+      "name": "Rate limit wait",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2620,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.integration.liveUrl }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.integration.body) }}",
+        "options": {
+          "timeout": 800
+        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "d0ea36f0-c5b2-4705-a130-dc217c38eaca",
+      "name": "Live HTTP",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2880,
+        120
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 100,
+      "onError": "continueErrorOutput",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "c31a0268-3001-424a-a96f-152703d16ef9",
+          "name": "32 Slack or Sheets (Header Auth)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.integration.url }}",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.integration.body) }}",
+        "options": {
+          "timeout": 800
+        }
+      },
+      "id": "1e38c55b-1416-4e49-af06-1f1d7cc59402",
+      "name": "Mock HTTP",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        2620,
+        -80
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 100,
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "let prior = null;\ntry { prior = $(\"Prepare integration\").first().json; } catch (e) { prior = null; }\nconst response = $input.first().json || {};\nconst echoed = response.echo || {};\nconst project = (prior && prior.project) || echoed.project || null;\nconst result = (prior && prior.result) || echoed.result || null;\nreturn [{ json: {\n  ok: true,\n  project: project,\n  runId: (prior && prior.runId) || echoed.runId || null,\n  result: result,\n  advanced: (prior && prior.advanced) || null,\n  branch: (prior && prior.branch) || echoed.branch || null,\n  integration: { ok: true, status: 200, alert: null, mocked: response.mocked === true },\n  alerts: [],\n  httpStatus: 200,\n  _respond: prior ? prior._respond : true\n} }];"
+      },
+      "id": "72eb9fdb-5dfd-4133-a6d9-49196e40ca24",
+      "name": "Compose success",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3140,
+        -80
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "let prior = null;\ntry { prior = $(\"Prepare integration\").first().json; } catch (e) { prior = null; }\nconst failure = $input.first().json || {};\nconst raw = String((failure.error && (failure.error.message || failure.error.description)) || failure.message || \"Integration request failed\");\nconst message = raw.replace(/(?:bearer|token|api[_-]?key|password|authorization)\\s*[:=]\\s*\\S+/gi, \"[credential redacted]\").slice(0, 240);\nconst status = Number((failure.error && (failure.error.httpCode || failure.error.status)) || (prior && prior.control && prior.control.forceHttpStatus) || 500);\nreturn [{ json: {\n  ok: false,\n  project: prior && prior.project,\n  runId: prior && prior.runId,\n  result: prior && prior.result,\n  advanced: prior && prior.advanced,\n  branch: prior && prior.branch,\n  integration: { ok: false, status: status, alert: \"integration_failed\", message: message },\n  alerts: [\"integration_failed\"],\n  error: message,\n  httpStatus: 502,\n  _respond: prior ? prior._respond : true\n} }];"
+      },
+      "id": "2a486404-cb3b-49c1-a0a9-d3283c6c692f",
+      "name": "Compose failure",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3140,
+        160
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "4ce82e97-e5c1-4169-a647-55eae6729ea5",
+              "leftValue": "={{ $json._respond === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      },
+      "id": "a9fc118a-b399-4c01-aa81-861b4dfbe82e",
+      "name": "IF send webhook response",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3400,
+        40
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "version": 2,
+            "leftValue": "",
+            "caseSensitive": true,
+            "typeValidation": "strict"
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "b92b8d2e-48b4-4c08-adf3-c485b0ded4d5",
+              "leftValue": "={{ $json.integration.ok === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        }
+      },
+      "id": "946bcab1-148e-4192-a5fc-201f7a442ae2",
+      "name": "IF integration ok",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3660,
+        -20
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Cache-Control",
+                "value": "no-store"
+              }
+            ]
+          }
+        }
+      },
+      "id": "6c67ac55-877a-4452-ab0c-7a940616d8d0",
+      "name": "Respond 200",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        3920,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 502,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Cache-Control",
+                "value": "no-store"
+              }
+            ]
+          }
+        }
+      },
+      "id": "ad21c056-f756-41e2-a6b4-bf437f04560e",
+      "name": "Respond 502",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        3920,
+        40
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "622e331d-e67b-4c8a-a147-44ab09d70e9d",
+      "name": "Manual result",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        3660,
+        180
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Demo fixture",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Demo fixture": {
+      "main": [
+        [
+          {
+            "node": "Unwrap request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Unwrap request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Unwrap request": {
+      "main": [
+        [
+          {
+            "node": "Validate and decide",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate and decide": {
+      "main": [
+        [
+          {
+            "node": "IF unhandled error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF unhandled error": {
+      "main": [
+        [
+          {
+            "node": "Stop and Error",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IF input valid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF input valid": {
+      "main": [
+        [
+          {
+            "node": "IF domain gate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "IF validation responds",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF validation responds": {
+      "main": [
+        [
+          {
+            "node": "IF client error 401",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Validation result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF client error 401": {
+      "main": [
+        [
+          {
+            "node": "Respond 401",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 400",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF domain gate": {
+      "main": [
+        [
+          {
+            "node": "Queue for a person",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ready to proceed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Queue for a person": {
+      "main": [
+        [
+          {
+            "node": "Prepare integration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ready to proceed": {
+      "main": [
+        [
+          {
+            "node": "Prepare integration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare integration": {
+      "main": [
+        [
+          {
+            "node": "IF live provider",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF live provider": {
+      "main": [
+        [
+          {
+            "node": "Rate limit wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mock HTTP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rate limit wait": {
+      "main": [
+        [
+          {
+            "node": "Live HTTP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Live HTTP": {
+      "main": [
+        [
+          {
+            "node": "Compose success",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Compose failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mock HTTP": {
+      "main": [
+        [
+          {
+            "node": "Compose success",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Compose failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compose success": {
+      "main": [
+        [
+          {
+            "node": "IF send webhook response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compose failure": {
+      "main": [
+        [
+          {
+            "node": "IF send webhook response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF send webhook response": {
+      "main": [
+        [
+          {
+            "node": "IF integration ok",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Manual result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "IF integration ok": {
+      "main": [
+        [
+          {
+            "node": "Respond 200",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 502",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "timezone": "UTC",
+    "saveManualExecutions": true
+  },
+  "meta": {
+    "templateCredsSetupCompleted": false,
+    "portfolio": {
+      "author": "Khin Mg San",
+      "slug": "32-spend-approval-escalation",
+      "errorWorkflowName": "00 Portfolio Error Handler",
+      "adaptedFrom": "Route spend requests to approvers by threshold with deputies, reminders and escalation",
+      "license": "CC-BY-4.0"
+    }
+  },
+  "tags": []
+}

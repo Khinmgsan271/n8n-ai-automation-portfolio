@@ -1,0 +1,52 @@
+{
+  "slug": "financial-docs-qdrant-assistant",
+  "repo": "enescingoz/awesome-n8n-templates",
+  "repo_url": "https://github.com/enescingoz/awesome-n8n-templates",
+  "license": "CC-BY-4.0",
+  "path": "AI_Research_RAG_and_Data_Analysis/Build a Financial Documents Assistant using Qdrant and Mistral.ai.json",
+  "raw_url": "https://raw.githubusercontent.com/enescingoz/awesome-n8n-templates/main/AI_Research_RAG_and_Data_Analysis/Build%20a%20Financial%20Documents%20Assistant%20using%20Qdrant%20and%20Mistral.ai.json",
+  "sha256_after_redaction": "653d13c08c95237f8db3c8c846ae6047b633a20a711fe3cd2bd16b807f31965f",
+  "bytes": 19038,
+  "redaction_count": 0,
+  "redaction_kinds": [],
+  "node_count": 29,
+  "credential_types": [
+    "mistralCloudApi",
+    "qdrantApi"
+  ],
+  "node_names": [
+    "Local File Trigger",
+    "When clicking \"Test workflow\"",
+    "Set Variables",
+    "Sticky Note",
+    "Sticky Note4",
+    "Read File",
+    "Embeddings Mistral Cloud",
+    "Default Data Loader",
+    "Recursive Character Text Splitter",
+    "Prepare Embedding Document",
+    "Chat Trigger",
+    "Question and Answer Chain",
+    "Mistral Cloud Chat Model",
+    "Vector Store Retriever",
+    "Embeddings Mistral Cloud1",
+    "Remap for File_Added Flow",
+    "Search For Existing Point",
+    "Has Existing Point?",
+    "Delete Existing Point",
+    "Search For Existing Point1",
+    "Has Existing Point?1",
+    "Delete Existing Point1",
+    "Handle File Event",
+    "Sticky Note1",
+    "Sticky Note2",
+    "Sticky Note3",
+    "Sticky Note5",
+    "Qdrant Vector Store",
+    "Qdrant Vector Store1"
+  ],
+  "sticky_author_hints": [
+    "To keep our vectorstore relevant, we'll implement a simple synchronisation system whereby documents deleted from the local file folder are also purged from Qdrant. This can be simp"
+  ],
+  "workflow_name": null
+}

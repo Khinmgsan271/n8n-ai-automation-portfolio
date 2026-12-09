@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software Test and Visual Regression Pipeline case study — Khin Mg San</title>
+<meta name="description" content="A pipeline that deploys when one named test failed, or when a screenshot drifted past the threshold, ships a broken build.">
+<link rel="canonical" href="https://khinmgsan271.github.io/n8n-ai-automation-portfolio/case-studies/25-visual-regression-pipeline.html">
+<meta property="og:title" content="Software Test and Visual Regression Pipeline case study — Khin Mg San">
+<meta property="og:description" content="A pipeline that deploys when one named test failed, or when a screenshot drifted past the threshold, ships a broken build.">
+<meta property="og:url" content="https://khinmgsan271.github.io/n8n-ai-automation-portfolio/case-studies/25-visual-regression-pipeline.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site"><a class="brand" href="../index.html">Khin Mg San</a><nav><a href="../index.html#work">Work</a><a href="../index.html#skills">Skills</a><a href="../CREDITS.md">Credits</a></nav></header>
+<main class="panel"><h1>25 Software Test and Visual Regression Pipeline</h1><p>Case study by Khin Mg San. Portfolio and demo project. No client, employer, or revenue is claimed.</p><h2>Business problem</h2><p>A pipeline that deploys when one named test failed, or when a screenshot drifted past the threshold, ships a broken build.</p><h2>Approach</h2><p>deploy is true only when every test passes and an optional pixelDiff is not above the threshold (default 0.02). Failed names are listed. A single failure is marked as a flaky-retry candidate, not as an automatic rerun.</p><h2>Workflow design</h2><p>Manual Trigger and Webhook both unwrap into one payload. <code>Validate and decide</code> checks the shape, the webhook token policy, required fields, and the domain rules. A domain gate then takes either the hold path or the continue path. Both paths prepare one integration call. The demo path POSTs to the mock server with retry and an error output. The live path waits one second, then calls <code>LIVE_API_BASE_URL</code> with the Header Auth credential named <code>25 Vision or tracker (Header Auth)</code>. Failures return HTTP 502 with <code>integration.alert</code> set to <code>integration_failed</code>. Unhandled throws are for the shared error workflow.</p><pre>flowchart LR
+  WH[Webhook] --&gt; V[Validate and decide]
+  M[Manual fixture] --&gt; V
+  V --&gt;|invalid| E400[Respond 400 or 401]
+  V --&gt;|force error| STOP[Stop and Error]
+  V --&gt;|valid| G{Domain gate}
+  G --&gt; P[Prepare integration]
+  P --&gt;|demo| MOCK[Mock HTTP retry]
+  P --&gt;|useLive| LIVE[Wait then Live HTTP]
+  MOCK --&gt;|error output| ALERT[integration_failed]
+  STOP --&gt; ERR[00 error handler]
+</pre><h2>Edge cases</h2><ul><li>Empty object, a JSON array, and a missing required field return <code>validation_failed</code>.</li><li><code>__forceUnhandled: true</code> throws so the error workflow can run.</li><li><code>forceHttpStatus</code> 400 or 500, and <code>forceHttpTimeout</code>, exercise the HTTP error output after retry.</li></ul><h2>Test evidence</h2><p>The fixture and the edge cases above are checked by <code>tests/run.cjs</code> and by the copy of the same logic embedded in <code>workflow.json</code> (<code>tests/integration.cjs</code>). Static structure, node versions, retries, and secret scan are <code>tests/lint-workflows.cjs</code>. Whether this workflow was executed inside n8n, only import-validated, or failed is written in <code>tests/RESULTS.md</code> from the run that produced that file. Do not treat this page as a pass.</p><h2>How a client would deploy it</h2><p>Have GitHub Actions post the test JSON here. Open a Linear or GitHub issue on the live branch only when the gate says the build is blocked.</p><p>Use your own n8n instance. Giving a client the n8n editor, or hosting n8n for them, is outside the Sustainable Use License. This portfolio does not do that.</p><h2>Example impact</h2><p>Example only: a blocked deploy when integration is red. Not a defect-escape rate.</p><h2>Attribution</h2><p>This is a modified work. Copyright (c) 2024-2026 Enes Cingoz. The collection is <a href="https://github.com/enescingoz/awesome-n8n-templates">enescingoz/awesome-n8n-templates</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Changes were made. The creator has not endorsed this modification.</p><p>Template: Visual Regression Testing with Apify and AI Vision Model (<code>AI_Research_RAG_and_Data_Analysis/Visual Regression Testing with Apify and AI Vision Model.json</code>).</p><p>Original n8n community author: Jimleuk (n8n.io jimleuk) (https://n8n.io/workflows/2419).</p><p><a href="../projects/25-visual-regression-pipeline.html">Back to the project</a></p></main>
+<footer><p>Portfolio demos by Khin Mg San. Not client work. Adapted templates are credited in <a href="../CREDITS.md">CREDITS</a>. <a href="../docs/ATTRIBUTION.md">Attribution note</a>.</p></footer>
+</div>
+
+</body>
+</html>
